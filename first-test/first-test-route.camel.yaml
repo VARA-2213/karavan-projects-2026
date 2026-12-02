@@ -1,0 +1,20 @@
+- route:
+    id: route-c745
+    description: first-test-route
+    nodePrefixId: route-dc0
+    from:
+      id: from-f9ae
+      uri: timer
+      parameters:
+        timerName: Hello Timer
+        period: "5000"
+      steps:
+        - setBody:
+            id: setBody-6fcb
+            expression:
+              simple:
+                id: simple-47f8
+                expression: Hello from Karavan at ${date:now:yyyy-MM-dd HH:mm:ss}
+        - log:
+            id: log-c6ff
+            message: "First Test says: ${body}"
