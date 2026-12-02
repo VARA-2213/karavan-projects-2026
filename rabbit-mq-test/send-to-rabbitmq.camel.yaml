@@ -1,0 +1,22 @@
+- route:
+    id: route-7b79
+    nodePrefixId: route-c40
+    from:
+      id: from-2d66
+      description: Trigger Message every 5s
+      uri: timer
+      steps:
+        - setBody:
+            id: setBody-afe5
+            expression:
+              simple:
+                id: simple-a9b3
+                expression: Message sent to RabbitMQ at ${date:now:yyyy-MM-dd HH:mm:ss}
+        - to:
+            id: to-98ae
+            uri: kamelet:spring-rabbitmq-sink
+            parameters:
+              port: 5672
+              host: rabbitmq
+              exchangeName: default
+              routingKey: test-queue

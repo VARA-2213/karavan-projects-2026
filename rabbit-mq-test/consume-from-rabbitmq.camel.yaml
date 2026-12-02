@@ -1,0 +1,17 @@
+- route:
+    id: route-11f0
+    nodePrefixId: route-b7b
+    from:
+      id: from-b85c
+      uri: kamelet:spring-rabbitmq-source
+      parameters:
+        host: rabbitmq
+        port: 5672
+        routingKey: test-queue
+        username: "{{rabbitmq.username}}"
+        exchangeName: default
+        password: "{{rabbitmq.password}}"
+      steps:
+        - log:
+            id: log-42e7
+            message: "Consumed message from RabbitMQ: ${body}"
